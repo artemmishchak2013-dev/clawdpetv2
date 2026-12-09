@@ -21,5 +21,5 @@ jobs:
         working-directory: work
       - uses: actions/upload-artifact@v4
         with:
-          name: clawdpet-apk
+          name: clawdpet-apkV2
           path: work/app/build/outputs/apk/debug/*.apk
