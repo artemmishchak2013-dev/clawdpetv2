@@ -7,9 +7,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
+      - name: Unpack newest zip
+        run: |
+          ZIP=$(ls clawdpet*.zip | sort -V | tail -1)
+          echo "Using $ZIP"
           mkdir work
-          unzip -q clawdpet-v5-assistant.zip -d work
+          unzip -q "$ZIP" -d work
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -21,5 +24,5 @@ jobs:
         working-directory: work
       - uses: actions/upload-artifact@v4
         with:
-          name: clawdpet-apkV2
+          name: clawdpet-apk
           path: work/app/build/outputs/apk/debug/*.apk
